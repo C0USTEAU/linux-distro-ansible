@@ -1,0 +1,16 @@
+- name: Checkout custom dwl branch
+  ansible.builtin.git:
+    repo: "https://github.com/c0usteau/dwl.git"
+    dest: /tmp/dwl
+    version: "0.9-fe-custom"
+    force: true
+- name: Build and install dwl
+  become: true
+  ansible.builtin.command: make install
+  args:
+    chdir: /tmp/dwl
+- name: Remove temporary dwl source directory
+  become: true
+  ansible.builtin.file:
+    path: /tmp/dwl
+    state: absent

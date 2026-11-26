@@ -1,0 +1,3 @@
+- hosts: local
+  connection: local
+  roles: [packages, dotfiles, dwl, arch]

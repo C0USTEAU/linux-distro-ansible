@@ -1,9 +1,12 @@
----
+- name: Install dwm X11 packages
+  become: true
+  ansible.builtin.pacman:
+    name: "{{ dwm_packages }}"
+    state: present
+  tags: [packages]
 - name: Install dwm
   import_tasks: dwm.yml
-
-- name: Copy dwm config files to ~/home/.dwm
+- name: Copy dwm config files
   import_tasks: config.yml
-
 - name: Install dwmblocks
   import_tasks: dwmblocks.yml

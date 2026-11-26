@@ -1,19 +1,20 @@
----
 - name: Create aur_builder user
   ansible.builtin.user:
     name: aur_builder
     create_home: true
     group: wheel
   become: true
+  tags: [packages, aur, tuxedo]
 
 - name: Setup password-less pacman use via sudo for aur_builder user
-  ansible.builtin.lineinfile: 
+  ansible.builtin.lineinfile:
     path: /etc/sudoers.d/11-install-aur_builder
     line: 'aur_builder ALL=(ALL) NOPASSWD: /usr/bin/pacman'
     create: true
     mode: '0440'
     validate: 'visudo -cf %s'
   become: true
+  tags: [packages, aur, tuxedo]
 
 - name: Install yay using makepkg
   kewlfft.aur.aur:
@@ -22,6 +23,7 @@
     state: present
   become: true
   become_user: aur_builder
+  tags: [packages, aur, tuxedo]
 
 - name: Install AUR packages using yay
   kewlfft.aur.aur:
@@ -30,3 +32,4 @@
     state: present
   become: true
   become_user: aur_builder
+  tags: [packages, aur]

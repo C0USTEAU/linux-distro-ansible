@@ -1,23 +1,24 @@
----
-- name: Create a .dwm directory if it does not exist
-  file:
-    path: ~/.dwm
+- name: Create .dwm directory if it does not exist
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/.dwm"
     state: directory
     mode: '0755'
-
-- name: Copy dwm config files to ~/.dwm/
-  command: cp -r {{ role_path }}/files/{{ item }} ~/.dwm
-  with_items:
-   - "autostart.sh"
-
-- name: Create an xsessions directory if it does not exist
-  file:
-    path: /usr/share/xsessions 
-    state: directory
+- name: Copy dwm autostart.sh to ~/.dwm/
+  ansible.builtin.copy:
+    src: autostart.sh
+    dest: "{{ ansible_env.HOME }}/.dwm/autostart.sh"
     mode: '0755'
+- name: Create /usr/share/xsessions directory if it does not exist
   become: true
-
-- name: Copy dwm.desktop config files to /usr/share/xsessions
-  command: cp -r {{ role_path }}/files/{{ item }} ~/.dwm
-  with_items:
-   - "dwm.desktop"
+  ansible.builtin.file:
+    path: /usr/share/xsessions
+    state: directory
+    mode: '0755'
+- name: Copy dwm.desktop to /usr/share/xsessions
+  become: true
+  ansible.builtin.copy:
+    src: dwm.desktop
+    dest: /usr/share/xsessions/dwm.desktop
+    owner: root
+    group: root
+    mode: '0644'

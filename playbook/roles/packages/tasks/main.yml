@@ -1,6 +1,7 @@
----
 - name: Install Arch Packages
   import_tasks: pacman.yml
+  tags: [packages]
 
 - name: Install Yay Packages
   import_tasks: yay.yml
+  tags: [packages, aur]

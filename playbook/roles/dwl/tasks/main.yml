@@ -1,0 +1,12 @@
+- name: Install dwl Wayland packages
+  become: true
+  ansible.builtin.pacman:
+    name: "{{ dwl_packages }}"
+    state: present
+  tags: [packages]
+- name: Install dwl
+  import_tasks: dwl.yml
+  tags: [dwl-build]
+- name: Configure dwl, Waybar, and Dropbox
+  import_tasks: config.yml
+  tags: [dwl-config]

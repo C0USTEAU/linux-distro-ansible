@@ -1,4 +1,10 @@
----
+- name: Remove conflicting iwd package installed by archinstall
+  become: true
+  ansible.builtin.pacman:
+    name: iwd
+    state: absent
+  tags: [services, wifi]
+
 - name: Enable Core System Services
   become: true
   ansible.builtin.systemd:
@@ -10,4 +16,91 @@
     - accounts-daemon
     - NetworkManager
     - bluetooth
-    - lightdm
+    - greetd
+  tags: [services]
+
+- name: Configure greetd with tuigreet
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/greetd/config.toml
+    content: |
+      [terminal]
+      vt = 1
+
+      [default_session]
+      command = "tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions --xsessions /usr/share/xsessions --xsession-wrapper startx"
+      user = "greeter"
+    owner: root
+    group: root
+    mode: '0644'
+  tags: [services]
+
+- name: Set wireless regulatory domain to Ireland (IE)
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/conf.d/wireless-regdom
+    regexp: '^#?\s*WIRELESS_REGDOM='
+    line: 'WIRELESS_REGDOM="IE"'
+    create: true
+    mode: '0644'
+  tags: [wifi]
+
+- name: Check if iwlwifi kernel module is loaded
+  ansible.builtin.command: lsmod
+  register: lsmod_out
+  changed_when: false
+  tags: [wifi]
+
+- name: Configure iwlwifi options for Intel Wi-Fi stability
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/iwlwifi.conf
+    content: |
+      options iwlwifi power_save=0 disable_11be=1
+      options iwlmvm power_scheme=1
+    owner: root
+    group: root
+    mode: '0644'
+  when: "'iwlwifi' in lsmod_out.stdout"
+  tags: [wifi]
+
+- name: Install Tuxedo hardware drivers and Control Center
+  kewlfft.aur.aur:
+    name:
+      - tuxedo-drivers-dkms
+      - tuxedo-control-center-bin
+    use: yay
+    state: present
+  become: true
+  become_user: aur_builder
+  tags: [tuxedo, never]
+
+- name: Enable Tuxedo Control Center daemon (tccd)
+  become: true
+  ansible.builtin.systemd:
+    name: tccd
+    enabled: true
+    state: started
+    masked: false
+  tags: [tuxedo, never]
+
+- name: Install Acer / standard Linux power management packages
+  become: true
+  ansible.builtin.pacman:
+    name:
+      - power-profiles-daemon
+      - thermald
+    state: present
+  tags: [acer, never]
+
+- name: Enable standard Linux power management services
+  become: true
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    masked: false
+  loop:
+    - power-profiles-daemon
+    - thermald
+  tags: [acer, never]

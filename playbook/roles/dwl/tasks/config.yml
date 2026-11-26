@@ -1,0 +1,48 @@
+- name: Ensure dwl and waybar config directories exist
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/.config/{{ item }}"
+    state: directory
+    mode: '0755'
+  loop: [dwl, waybar]
+  tags: [waybar]
+- name: Deploy dwl autostart.sh
+  ansible.builtin.copy:
+    src: autostart.sh
+    dest: "{{ ansible_env.HOME }}/.config/dwl/autostart.sh"
+    mode: '0755'
+- name: Deploy Waybar configuration files
+  ansible.builtin.copy:
+    src: "waybar/{{ item }}"
+    dest: "{{ ansible_env.HOME }}/.config/waybar/{{ item }}"
+    mode: '0644'
+  loop: [config.jsonc, style.css]
+  tags: [waybar]
+- name: Lock ~/.dropbox-dist to prevent broken self-updates on Arch
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/.dropbox-dist"
+    state: directory
+    owner: "{{ ansible_user_id }}"
+    group: "{{ ansible_user_id }}"
+    mode: '0000'
+- name: Ensure /usr/share/wayland-sessions exists
+  become: true
+  ansible.builtin.file:
+    path: /usr/share/wayland-sessions
+    state: directory
+    mode: '0755'
+- name: Deploy dwl-session wrapper script
+  become: true
+  ansible.builtin.copy:
+    src: dwl-session
+    dest: /usr/local/bin/dwl-session
+    owner: root
+    group: root
+    mode: '0755'
+- name: Deploy dwl.desktop session file
+  become: true
+  ansible.builtin.copy:
+    src: dwl.desktop
+    dest: /usr/share/wayland-sessions/dwl.desktop
+    owner: root
+    group: root
+    mode: '0644'

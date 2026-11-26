@@ -1,0 +1,40 @@
+* {
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #222222;
+    color: #bbbbbb;
+}
+
+#custom-dwl {
+    padding: 0 8px 0 0;
+}
+
+#custom-updates,
+#cpu,
+#memory,
+#temperature,
+#pulseaudio,
+#network,
+#battery,
+#clock,
+#tray {
+    padding: 0 10px;
+    color: #eeeeee;
+    background-color: #222222;
+    border-left: 1px solid #444444;
+}
+
+#battery.warning {
+    color: #ffcc00;
+}
+
+#battery.critical {
+    background-color: #990000;
+    color: #ffffff;
+}

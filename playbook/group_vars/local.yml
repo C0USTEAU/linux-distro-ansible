@@ -1,96 +1,74 @@
 packages:
-- accountsservice
-- acpi
-- ansible
-- bat
-- btop
-- cmatrix
-- cowsay
-- dmenu
-- wmenu
-- dunst
-- fakeroot
-- fastfetch
-- feh
-- findutils
-- fortune-mod
-- gdb
-- gimp
-- git
-- gvim
-- hsetroot
-- htop
-- iftop
-- imagemagick 
-- jq
-- lightdm
-- lightdm-gtk-greeter
-- lsof
-- lynx
-- man
-- mupdf
-- network-manager-applet 
-- nmon
-- noto-fonts
-- noto-fonts-emoji
-- pasystray
-- pavucontrol
-- picom
-- pkgconf
-- ranger
-- sl
-- slock
-- speedtest-cli
-- strace
-- stress
-- sysstat
-- tcpdump
-- terminator
-- foot
-- tree
-- ttf-iosevka-nerd
-- ttf-jetbrains-mono-nerd
-- unzip
-- visidata
-- wireless_tools
-- xorg-xbacklight
-- xorg-xrandr
-- zip
-
-not-installed:
-#- netstat
-#- connman
-#- dstat
-#- dvd+rw-tools
-#- inxi
-#- jdk-openjdk
-#- mesa-demos
-#- steam
-#- tmux
-#- vagrant
-#- virtualbox
-#- wavemon
-#- gotop
-#- banner
-#- bashtop
-#- glances
-#- neofetch
-#- ttf-joypixels 
-
+  - accountsservice
+  - acpi
+  - ansible
+  - base-devel
+  - bat
+  - bluez
+  - bluez-utils
+  - btop
+  - cmatrix
+  - cowsay
+  - dkms
+  - dunst
+  - ethtool
+  - fakeroot
+  - fastfetch
+  - feh
+  - findutils
+  - fortune-mod
+  - gdb
+  - gimp
+  - git
+  - greetd
+  - greetd-tuigreet
+  - gst-plugin-pipewire
+  - gvim
+  - htop
+  - iftop
+  - imagemagick
+  - iw
+  - jq
+  - libappindicator-gtk3
+  - libpulse
+  - linux-headers
+  - lsof
+  - lynx
+  - man
+  - mupdf
+  - networkmanager
+  - nmon
+  - noto-fonts
+  - noto-fonts-emoji
+  - pacman-contrib
+  - pavucontrol
+  - pipewire
+  - pipewire-alsa
+  - pipewire-jack
+  - pipewire-pulse
+  - pkgconf
+  - ranger
+  - sl
+  - sof-firmware
+  - strace
+  - stress
+  - sysstat
+  - tcpdump
+  - tree
+  - ttf-iosevka-nerd
+  - ttf-jetbrains-mono-nerd
+  - ttf-nerd-fonts-symbols
+  - ttf-nerd-fonts-symbols-mono
+  - unzip
+  - visidata
+  - wireless-regdb
+  - wireless_tools
+  - wireplumber
+  - zip
 
 yay_packages:
-- google-chrome
-- checkupdates-with-aur
-- dropbox
-- lux
-- mictray
-- zoom
-
-packages_on_trial_yay_pac:
-- beaver-notes-bin (Not bad - Sync to dropbox - Wonder if there's an Android version) (Meh)
-- waveterm-bin  (Meh)
-- denaro (yay)
-- standardnotes
-- jless
-- tiv
-- pycharm-community-eap
+  - google-chrome
+  - dropbox
+  - lux
+  - ookla-speedtest-bin
+  - zoom
