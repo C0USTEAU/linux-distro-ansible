@@ -11,8 +11,17 @@ window#waybar {
     color: #bbbbbb;
 }
 
-#custom-dwl {
-    padding: 0 8px 0 0;
+#custom-tag1,
+#custom-tag2,
+#custom-tag3,
+#custom-tag4,
+#custom-tag5 {
+    padding: 0;
+    margin: 0;
+}
+
+#custom-dwl-layout {
+    padding: 0 8px 0 4px;
 }
 
 #custom-updates,
@@ -38,3 +47,4 @@ window#waybar {
     background-color: #990000;
     color: #ffffff;
 }
+

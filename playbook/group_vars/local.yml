@@ -72,3 +72,42 @@ yay_packages:
   - lux
   - ookla-speedtest-bin
   - zoom
+
+dwl_packages: 
+  - brightnessctl
+  - foot
+  - grim
+  - slurp
+  - swaybg
+  - waybar
+  - wayland
+  - wayland-protocols
+  - wl-clipboard
+  - wmenu
+  - wtype
+  - xorg-xwayland
+
+dwm_packages: 
+  - dmenu
+  - hsetroot
+  - network-manager-applet
+  - pasystray
+  - picom
+  - slock
+  - terminator
+  - xorg-xbacklight
+  - xorg-xinit
+  - xorg-xrandr
+
+
+
+
+
+
+
+
+
+
+
+
+

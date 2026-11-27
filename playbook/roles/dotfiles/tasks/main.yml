@@ -4,9 +4,7 @@
     dest: "{{ ansible_env.HOME }}/"
     mode: preserve
   loop: [".bashrc", ".bashrc.d", ".config", ".vimrc"]
-  tags: [dotfiles, fonts]
 
 - name: Rebuild fontconfig cache
   ansible.builtin.command: fc-cache -f
   changed_when: false
-  tags: [fonts]

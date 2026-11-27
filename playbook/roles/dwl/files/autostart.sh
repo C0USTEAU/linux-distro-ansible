@@ -5,10 +5,17 @@ dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
 dunst &
 (sleep 0.5 && waybar > /tmp/waybar.log 2>&1) &
-(sleep 1.5 && DISPLAY=:0 XDG_CURRENT_DESKTOP=Unity dropbox > /tmp/dropbox.log 2>&1) &
+(
+    pkill -x tuxedo-control-center 2>/dev/null || true
+    sleep 1.5
+    command -v dropbox >/dev/null 2>&1 && DISPLAY=:0 XDG_CURRENT_DESKTOP=Unity dropbox > /tmp/dropbox.log 2>&1 &
+    sleep 0.7
+    command -v tuxedo-control-center >/dev/null 2>&1 && DISPLAY=:0 XDG_CURRENT_DESKTOP=Unity tuxedo-control-center --tray > /tmp/tcc.log 2>&1 &
+) &
 
-STATUS_FILE="/tmp/dwl-status-$WAYLAND_DISPLAY"
-tags=""
+STATUS_DIR="/tmp/dwl-status-$WAYLAND_DISPLAY"
+[ -f "$STATUS_DIR" ] && rm -f "$STATUS_DIR"
+mkdir -p "$STATUS_DIR"
 layout="[]="
 title=""
 
@@ -21,8 +28,6 @@ escape_pango() {
     printf '%s' "$s"
 }
 
-command -v tuxedo-control-center >/dev/null 2>&1 && tuxedo-control-center --tray &
-
 while IFS= read -r line; do
     rest="${line#* }"
     key="${rest%% *}"
@@ -31,32 +36,30 @@ while IFS= read -r line; do
     case "$key" in
         tags)
             read -r occ sel _ <<< "$val"
-            out=""
-            for i in {0..8}; do
+            for i in {0..4}; do
                 num=$((i + 1))
                 mask=$((1 << i))
                 if (( sel & mask )); then
                     # Active tag: solid cyan block with bright white bold text
-                    out+="<span background='#005577' foreground='#eeeeee' weight='bold'> $num </span>"
+                    tag_str="<span background='#005577' foreground='#eeeeee' weight='bold'> $num </span>"
                 elif (( occ & mask )); then
                     # Occupied tag: subtle grey highlight + dot indicator
-                    out+="<span background='#333333' foreground='#eeeeee'> $num•</span>"
+                    tag_str="<span background='#333333' foreground='#eeeeee'> $num•</span>"
                 else
                     # Empty tag: muted grey text
-                    out+="<span foreground='#777777'> $num </span>"
+                    tag_str="<span foreground='#777777'> $num </span>"
                 fi
+                printf "%s\n" "$tag_str" > "$STATUS_DIR/tag-$num"
             done
-            tags="$out"
             ;;
         layout)
             layout=$(escape_pango "$val")
+            printf "<span foreground='#bbbbbb'> %s </span>\n" "$layout" > "$STATUS_DIR/layout"
             ;;
         title)
             title=$(escape_pango "$val")
             ;;
     esac
 
-    printf "%s  <span foreground='#bbbbbb'>%s</span>  <span foreground='#eeeeee'>%s</span>\n" \
-        "$tags" "$layout" > "$STATUS_FILE"
     pkill -RTMIN+1 waybar 2>/dev/null
 done

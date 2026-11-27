@@ -3,7 +3,6 @@
   ansible.builtin.pacman:
     name: iwd
     state: absent
-  tags: [services, wifi]
 
 - name: Enable Core System Services
   become: true
@@ -17,7 +16,6 @@
     - NetworkManager
     - bluetooth
     - greetd
-  tags: [services]
 
 - name: Configure greetd with tuigreet
   become: true
@@ -33,7 +31,6 @@
     owner: root
     group: root
     mode: '0644'
-  tags: [services]
 
 - name: Set wireless regulatory domain to Ireland (IE)
   become: true
@@ -43,13 +40,11 @@
     line: 'WIRELESS_REGDOM="IE"'
     create: true
     mode: '0644'
-  tags: [wifi]
 
 - name: Check if iwlwifi kernel module is loaded
   ansible.builtin.command: lsmod
   register: lsmod_out
   changed_when: false
-  tags: [wifi]
 
 - name: Configure iwlwifi options for Intel Wi-Fi stability
   become: true
@@ -62,7 +57,6 @@
     group: root
     mode: '0644'
   when: "'iwlwifi' in lsmod_out.stdout"
-  tags: [wifi]
 
 - name: Install Tuxedo hardware drivers and Control Center
   kewlfft.aur.aur:

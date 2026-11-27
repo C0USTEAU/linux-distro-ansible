@@ -1,17 +1,73 @@
 {
-  "height": 18,
-  "margin-top": 0,
-  "margin-left": 2,
-  "margin-right": 2,
-  "margin-bottom": 0,
+    "margin-top": 0,
+    "margin-left": 2,
+    "margin-right": 2,
+    "margin-bottom": 0,
     "layer": "top",
     "position": "top",
     "height": 24,
-    "modules-left": ["custom/dwl"],
-    "modules-right": ["network", "custom/updates",  "cpu", "memory", "temperature", "pulseaudio","battery", "clock", "tray"],
+    "modules-left": [
+        "custom/tag1",
+        "custom/tag2",
+        "custom/tag3",
+        "custom/tag4",
+        "custom/tag5",
+        "custom/dwl-layout"
+    ],
+    "modules-right": [
+        "network",
+        "custom/updates",
+        "cpu",
+        "memory",
+        "temperature",
+        "pulseaudio",
+        "battery",
+        "clock",
+        "tray"
+    ],
 
-    "custom/dwl": {
-        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY 2>/dev/null'",
+    "custom/tag1": {
+        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY/tag-1 2>/dev/null'",
+        "signal": 1,
+        "interval": "once",
+        "escape": false,
+        "on-click": "wtype -M alt -k 1 -m alt",
+        "on-click-right": "wtype -M alt -M ctrl -k 1 -m ctrl -m alt"
+    },
+    "custom/tag2": {
+        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY/tag-2 2>/dev/null'",
+        "signal": 1,
+        "interval": "once",
+        "escape": false,
+        "on-click": "wtype -M alt -k 2 -m alt",
+        "on-click-right": "wtype -M alt -M ctrl -k 2 -m ctrl -m alt"
+    },
+    "custom/tag3": {
+        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY/tag-3 2>/dev/null'",
+        "signal": 1,
+        "interval": "once",
+        "escape": false,
+        "on-click": "wtype -M alt -k 3 -m alt",
+        "on-click-right": "wtype -M alt -M ctrl -k 3 -m ctrl -m alt"
+    },
+    "custom/tag4": {
+        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY/tag-4 2>/dev/null'",
+        "signal": 1,
+        "interval": "once",
+        "escape": false,
+        "on-click": "wtype -M alt -k 4 -m alt",
+        "on-click-right": "wtype -M alt -M ctrl -k 4 -m ctrl -m alt"
+    },
+    "custom/tag5": {
+        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY/tag-5 2>/dev/null'",
+        "signal": 1,
+        "interval": "once",
+        "escape": false,
+        "on-click": "wtype -M alt -k 5 -m alt",
+        "on-click-right": "wtype -M alt -M ctrl -k 5 -m ctrl -m alt"
+    },
+    "custom/dwl-layout": {
+        "exec": "sh -c 'cat /tmp/dwl-status-$WAYLAND_DISPLAY/layout 2>/dev/null'",
         "signal": 1,
         "interval": "once",
         "escape": false
@@ -71,3 +127,4 @@
         "spacing": 8
     }
 }
+

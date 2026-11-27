@@ -1,3 +1,13 @@
-- hosts: local
+---
+- hosts: localhost
   connection: local
-  roles: [packages, dotfiles, dwl, arch]
+  vars_files:
+    - group_vars/local.yml
+  roles:
+    - role: packages
+      vars:
+        install_dwl_packages: true
+    - dotfiles
+    - dwl
+    - arch
+

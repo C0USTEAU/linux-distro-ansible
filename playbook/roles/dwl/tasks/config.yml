@@ -4,7 +4,6 @@
     state: directory
     mode: '0755'
   loop: [dwl, waybar]
-  tags: [waybar]
 - name: Deploy dwl autostart.sh
   ansible.builtin.copy:
     src: autostart.sh
@@ -16,7 +15,6 @@
     dest: "{{ ansible_env.HOME }}/.config/waybar/{{ item }}"
     mode: '0644'
   loop: [config.jsonc, style.css]
-  tags: [waybar]
 - name: Lock ~/.dropbox-dist to prevent broken self-updates on Arch
   ansible.builtin.file:
     path: "{{ ansible_env.HOME }}/.dropbox-dist"

@@ -1,7 +1,55 @@
-- name: Install Arch Packages
-  import_tasks: pacman.yml
-  tags: [packages]
+- name: Install core pacman packages
+  become: true
+  ansible.builtin.pacman:
+    name: "{{ packages }}"
+    state: present
+    update_cache: true
 
-- name: Install Yay Packages
-  import_tasks: yay.yml
-  tags: [packages, aur]
+- name: Install dwl-specific pacman packages
+  become: true
+  ansible.builtin.pacman:
+    name: "{{ dwl_packages }}"
+    state: present
+  when: install_dwl_packages | default(false) or 'dwl' in ansible_run_tags
+  tags: [dwl]
+
+- name: Install dwm-specific pacman packages
+  become: true
+  ansible.builtin.pacman:
+    name: "{{ dwm_packages }}"
+    state: present
+  when: install_dwm_packages | default(false) or 'dwm' in ansible_run_tags
+  tags: [dwm]
+
+- name: Create aur_builder user for yay
+  become: true
+  ansible.builtin.user:
+    name: aur_builder
+    create_home: true
+    group: wheel
+
+- name: Allow aur_builder to run pacman without password
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/sudoers.d/11-install-aur_builder
+    line: 'aur_builder ALL=(ALL) NOPASSWD: /usr/bin/pacman'
+    create: true
+    mode: '0440'
+    validate: 'visudo -cf %s'
+
+- name: Install yay AUR helper
+  kewlfft.aur.aur:
+    name: yay
+    use: makepkg
+    state: present
+  become: true
+  become_user: aur_builder
+
+- name: Install AUR packages with yay
+  kewlfft.aur.aur:
+    name: "{{ yay_packages }}"
+    use: yay
+    state: present
+  become: true
+  become_user: aur_builder
+
