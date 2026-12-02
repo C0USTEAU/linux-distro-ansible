@@ -84,6 +84,7 @@ dwl_packages:
   - grim
   - slurp
   - swaybg
+  - swaylock
   - waybar
   - wayland
   - wayland-protocols
