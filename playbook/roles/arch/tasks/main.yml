@@ -99,3 +99,15 @@
     - power-profiles-daemon
     - thermald
   tags: [acer, never]
+
+- name: Grant network and process inspection capabilities to bandwhich
+  become: true
+  community.general.capabilities:
+    path: /usr/bin/bandwhich
+    capability: "{{ item }}=ep"
+    state: present
+  loop:
+    - cap_sys_ptrace
+    - cap_dac_read_search
+    - cap_net_raw
+    - cap_net_admin

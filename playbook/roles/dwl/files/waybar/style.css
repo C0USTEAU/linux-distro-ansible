@@ -28,8 +28,9 @@ window#waybar {
 #cpu,
 #memory,
 #temperature,
+#backlight,
 #pulseaudio,
-#network,
+#network.ssid,
 #battery,
 #clock,
 #tray {
@@ -47,4 +48,8 @@ window#waybar {
     background-color: #990000;
     color: #ffffff;
 }
-
+#network.speed {
+    padding: 0 10px 0 2px;
+    color: #eeeeee;
+    background-color: #222222;
+}

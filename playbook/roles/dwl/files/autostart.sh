@@ -4,6 +4,12 @@ export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots &
 
 dunst &
+WALL_DEST="$HOME/.local/share/backgrounds/kandinsky1.png"
+WALL_SRC="$HOME/Dropbox/wallpapers/kandinsky1.png"
+mkdir -p "$(dirname "$WALL_DEST")"
+[ ! -f "$WALL_DEST" ] && [ -f "$WALL_SRC" ] && cp "$WALL_SRC" "$WALL_DEST"
+[ -f "$WALL_DEST" ] && swaybg -i "$WALL_DEST" -m fill &
+
 (sleep 0.5 && waybar > /tmp/waybar.log 2>&1) &
 (
     pkill -x tuxedo-control-center 2>/dev/null || true

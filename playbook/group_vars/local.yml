@@ -2,6 +2,7 @@ packages:
   - accountsservice
   - acpi
   - ansible
+  - bandwhich
   - base-devel
   - bat
   - bluez
@@ -55,14 +56,17 @@ packages:
   - sysstat
   - tcpdump
   - tree
+  - trippy
   - ttf-iosevka-nerd
   - ttf-jetbrains-mono-nerd
   - ttf-nerd-fonts-symbols
   - ttf-nerd-fonts-symbols-mono
   - unzip
   - visidata
+  - wavemon
   - wireless-regdb
   - wireless_tools
+  - wiremix
   - wireplumber
   - zip
 
@@ -71,6 +75,7 @@ yay_packages:
   - dropbox
   - lux
   - ookla-speedtest-bin
+  - pacseek-bin
   - zoom
 
 dwl_packages: 
