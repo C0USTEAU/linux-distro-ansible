@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
 export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots &
+export DISPLAY="${DISPLAY:-:0}"
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP=wlroots &
 
 dunst &
 WALL_DEST="$HOME/.local/share/backgrounds/kandinsky1.png"

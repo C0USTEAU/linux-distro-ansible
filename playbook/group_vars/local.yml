@@ -82,6 +82,7 @@ dwl_packages:
   - brightnessctl
   - foot
   - grim
+  - qt6-wayland
   - slurp
   - swaybg
   - swaylock
@@ -91,6 +92,8 @@ dwl_packages:
   - wl-clipboard
   - wmenu
   - wtype
+  - xcb-util-cursor
+  - xcb-util-wm
   - xorg-xwayland
 
 dwm_packages: 
