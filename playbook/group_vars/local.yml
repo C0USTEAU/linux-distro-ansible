@@ -15,7 +15,6 @@ packages:
   - ethtool
   - fakeroot
   - fastfetch
-  - feh
   - findutils
   - fortune-mod
   - gdb
@@ -28,6 +27,7 @@ packages:
   - htop
   - iftop
   - imagemagick
+  - imv
   - iw
   - jq
   - libappindicator-gtk3
@@ -36,7 +36,6 @@ packages:
   - lsof
   - lynx
   - man
-  - mupdf
   - networkmanager
   - nmon
   - noto-fonts
@@ -86,6 +85,7 @@ dwl_packages:
   - slurp
   - swaybg
   - swaylock
+  - tdf
   - waybar
   - wayland
   - wayland-protocols
@@ -98,7 +98,9 @@ dwl_packages:
 
 dwm_packages: 
   - dmenu
+  - feh
   - hsetroot
+  - mupdf
   - network-manager-applet
   - pasystray
   - picom
