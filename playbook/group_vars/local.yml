@@ -7,6 +7,8 @@ packages:
   - bat
   - bluez
   - bluez-utils
+  - bluetui
+  - blueman
   - btop
   - cmatrix
   - cowsay

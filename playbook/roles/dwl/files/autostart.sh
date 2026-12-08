@@ -15,6 +15,8 @@ mkdir -p "$(dirname "$WALL_DEST")"
 (
     pkill -x tuxedo-control-center 2>/dev/null || true
     sleep 1.5
+    command -v blueman-applet >/dev/null 2>&1 && blueman-applet > /tmp/blueman.log 2>&1 &
+    sleep 0.5
     command -v dropbox >/dev/null 2>&1 && DISPLAY=:0 XDG_CURRENT_DESKTOP=Unity dropbox > /tmp/dropbox.log 2>&1 &
     sleep 0.7
     command -v tuxedo-control-center >/dev/null 2>&1 && DISPLAY=:0 XDG_CURRENT_DESKTOP=Unity tuxedo-control-center --tray > /tmp/tcc.log 2>&1 &
